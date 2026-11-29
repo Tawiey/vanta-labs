@@ -183,7 +183,7 @@ function Services() {
     ['Design only, under your brand', 'We focus on the design so your team can focus on building. White-label work welcome.'],
   ];
   return <section id="services" className="section"><div className="container">
-    <div className="section-head section-head--row"><div><Eyebrow>Why work with us</Eyebrow><h2 className="h2">Faster design.<br />Clearer builds.</h2></div><p className="section-sub">Every project runs through the same five steps, sped up with AI and automation at each one. You work directly with Tawanda.</p></div>
+    <div className="section-head section-head--row"><div><Eyebrow>Why work with us</Eyebrow><h2 className="h2">Faster design.<br />Clearer builds.</h2></div><p className="section-sub">Every project runs through the same five steps, sped up with AI and automation at each one. Work directly with Tawanda, Vanta Studio’s founder and product designer.</p></div>
     <div className="svc-grid">{items.map(([title, body], i) => <article className="svc" key={title}><div className="mono dim">0{i+1}</div><h3 className="svc-t">{title}</h3><p className="svc-d">{body}</p></article>)}</div>
   </div></section>;
 }
@@ -404,7 +404,7 @@ function CTA({ accent }) {
             </Reveal>
             <Reveal delay={180}>
               <p className="cta-sub">
-                Tell Tawanda what you are building. We’ll agree on the scope and get your prototype moving.
+                Tell us what you’re building. We’ll agree on the scope and get your prototype moving.
               </p>
             </Reveal>
             <div className="cta-paths">
