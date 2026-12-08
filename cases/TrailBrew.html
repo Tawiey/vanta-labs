@@ -11,13 +11,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=11" />
+  <link rel="stylesheet" href="../styles.css?v=12" />
   <link rel="stylesheet" href="case-study.css" />
   <style>
     :root { --accent: #ff8a3d; --accent-ink: #ff8a3d; }
     [data-theme="light"] { --accent-ink: #b4501a; }
     [data-theme="dark"] .cs-stat-v { color: var(--accent); }
     .tb-phones { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; margin: 32px 0 48px; }
+    .tb-brief { align-items: start; }
+    .tb-steps.cs-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 64px; }
+    .tb-steps .cs-step { border-bottom: none; border-top: 1px solid var(--line); padding-top: 24px; }
+    @media (max-width: 900px) { .tb-steps.cs-steps { grid-template-columns: 1fr; gap: 0; } }
     .tb-shot { display: block; width: 100%; height: auto; filter: drop-shadow(0 16px 32px rgba(0,0,0,.45)); }
     .tb-phone { display: flex; flex-direction: column; gap: 12px; }
     .tb-phone-frame { aspect-ratio: 9 / 19.5; border-radius: 28px; border: 6px solid #25282d; background: #17191c; overflow: hidden; box-shadow: 0 16px 40px #0004; }
@@ -123,27 +127,10 @@
             <section className="cs-section">
               <div className="container">
                 <Eyebrow num="01">The brief</Eyebrow>
-                <div className="cs-2col">
-                  <div>
-                    <Reveal>
-                      <h2 className="h2">The community already knew what it needed.</h2>
-                    </Reveal>
-                    <ol className="cs-steps">
-                      {[
-                        { t: 'Where it started', b: 'Riders found us through riding videos and joined a WhatsApp community to ride together. The conversations there kept surfacing the same gaps in the tools they used.' },
-                        { t: 'The problems', b: 'Service intervals lived in people’s heads or not at all. Ride plans and trail tips got lost in group chats. Nothing brought the bike, the ride and the trail together.' },
-                        { t: 'The constraint', b: 'One designer, evenings and weekends, no engineering team. The only way to ship was to design and build the product with an AI-assisted workflow.' },
-                      ].map((s, i) => (
-                        <Reveal key={i} delay={i * 70} as="li" className="cs-step">
-                          <span className="cs-step-n mono">0{i + 1}</span>
-                          <div>
-                            <h3 className="cs-step-t">{s.t}</h3>
-                            <p className="cs-step-b">{s.b}</p>
-                          </div>
-                        </Reveal>
-                      ))}
-                    </ol>
-                  </div>
+                <div className="cs-2col tb-brief">
+                  <Reveal>
+                    <h2 className="h2">The community already knew what it needed.</h2>
+                  </Reveal>
                   <Reveal delay={120}>
                     <p className="lede">
                       Instead of guessing, we started with the people who would use it. A
@@ -158,6 +145,21 @@
                     </p>
                   </Reveal>
                 </div>
+                <ol className="cs-steps tb-steps">
+                  {[
+                    { t: 'Where it started', b: 'Riders found us through riding videos and joined a WhatsApp community to ride together. The conversations there kept surfacing the same gaps in the tools they used.' },
+                    { t: 'The problems', b: 'Service intervals lived in people’s heads or not at all. Suspension settings were guesswork, and trail tips got lost in group chats. Nothing brought the bike, the setup and the trail together.' },
+                    { t: 'The constraint', b: 'One designer, evenings and weekends, no engineering team. The only way to ship was to design and build the product with an AI-assisted workflow.' },
+                  ].map((s, i) => (
+                    <Reveal key={i} delay={i * 70} as="li" className="cs-step">
+                      <span className="cs-step-n mono">0{i + 1}</span>
+                      <div>
+                        <h3 className="cs-step-t">{s.t}</h3>
+                        <p className="cs-step-b">{s.b}</p>
+                      </div>
+                    </Reveal>
+                  ))}
+                </ol>
               </div>
             </section>
 

@@ -1998,9 +1998,11 @@ button { font: inherit; }
 @media (max-width: 760px) { .simple-process--five { grid-template-columns:1fr; } }
 
 /* App project card (TrailBrew) */
-.project-preview--app { padding:22px 0 32px; display:flex; justify-content:center; }
-.project-app-phone { width:min(46%, 240px); }
-.project-app-phone img { width:100%; height:auto; display:block; filter:drop-shadow(0 16px 32px rgba(0,0,0,.4)); }
+/* The invisible spacer takes the same height as a website preview, so every card's text lines up. */
+.project-app-spacer { visibility:hidden; padding-top:31px; }
+.project-app-spacer i { display:block; aspect-ratio:1.74; margin:0 5px; }
+.project-app-phone { position:absolute; top:22px; bottom:0; left:46%; transform:translateX(-50%); }
+.project-app-phone img { height:100%; width:auto; display:block; filter:drop-shadow(0 16px 32px rgba(0,0,0,.4)); }
 .project-app-phone--empty { aspect-ratio:9/19.5; border:5px solid #25282d; border-radius:24px; }
 .project-app-phone--empty { display:grid; place-items:center; text-align:center; border-style:dashed; border-color:var(--line-2); background:var(--bg-2); }
 .project-app-phone--empty span { font-family:var(--font-mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--fg-3); padding:0 12px; line-height:1.6; }

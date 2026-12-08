@@ -10,6 +10,7 @@ const WEBSITE_PROJECTS = [
 function AppPreview({project}) {
   const [missing, setMissing] = React.useState(false);
   return <div className="project-preview project-preview--app" role="img" aria-label={project.name + ' app shown on a phone'}>
+    <div className="project-app-spacer" aria-hidden="true"><i /></div>
     <div className={'project-app-phone' + (missing ? ' project-app-phone--empty' : '')}>
       {missing ? <span>App screens coming soon</span> : <img src={'assets/work/trailbrew/garage.webp'} alt="" loading="lazy" onError={() => setMissing(true)} />}
     </div>
